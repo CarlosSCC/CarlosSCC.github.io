@@ -1,0 +1,23 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { profile } from '../data/profile';
+
+const path = Astro.url.pathname;
+const isWriting = path.startsWith('/writing');
+const isExperience = path.startsWith('/experience');
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">{profile.name}</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#about">About</a>
+      <a href="/experience/" aria-current={isExperience ? 'page' : undefined}>Experience</a>
+      <a href="/#projects">Projects</a>
+      <a href="/writing/" aria-current={isWriting ? 'page' : undefined}>Writing</a>
+      <a href={profile.github} rel="me">GitHub</a>
+      <a href={profile.linkedin} rel="me">LinkedIn</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

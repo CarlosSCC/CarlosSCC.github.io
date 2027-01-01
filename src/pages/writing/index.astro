@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/date';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Writing"
+  description="Engineering notes by Carlos S. Castañeda on backend architecture, retrieval systems, and self-hosted software."
+>
+  <div class="page">
+    <header class="page-header">
+      <p class="eyebrow">Writing</p>
+      <h1>Notes from the build.</h1>
+      <p>Long-form notes on architecture, failure modes, and the parts that do not fit in a README.</p>
+    </header>
+    <div class="writing-list">
+      {
+        posts.map((post) => (
+          <a class="post-card" href={`/writing/${post.id}/`}>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <div>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+            </div>
+          </a>
+        ))
+      }
+      <p class="all-writing">
+        <a class="text-link" href="/rss.xml">Subscribe via RSS</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

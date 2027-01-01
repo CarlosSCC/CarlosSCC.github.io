@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+import { profile } from '../data/profile';
+import { formatDate } from '../utils/date';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const latest = posts[0];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: SITE.url,
+  email: profile.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Guadalajara',
+    addressRegion: 'Jalisco',
+    addressCountry: 'MX',
+  },
+  sameAs: [profile.github, profile.linkedin],
+};
+---
+
+<BaseLayout jsonLd={personSchema}>
+  <div class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="accent">{profile.name}</span> / {profile.title}</p>
+      <h1 id="hero-title">Different scales changed <span>how I build.</span></h1>
+      <p class="hero-lede">
+        I'm Carlos, a software engineer in Guadalajara. I've worked in small squads and large
+        organizations, across industrial operations, streaming media, and regulated medical
+        technology — as an individual contributor, technical lead, and platform engineer.
+        Those settings taught me that sound engineering is less about a preferred stack than
+        about the trade-offs that fit the people who operate the system and the scale it has
+        to survive. I write about those decisions and build <strong>ContextStudio</strong> in
+        the open.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/experience/">See my experience</a>
+        <a class="button button-secondary" href="/writing/contextstudio/">Read the ContextStudio case study</a>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <p class="section-label"><span class="accent">01</span> / About</p>
+      <div class="section-body">
+        <h2 id="about-title">The constraints shaped the engineer.</h2>
+        <div class="about-copy">
+          <p>
+            Based in Guadalajara, Mexico, I've been building software since 2014. I started
+            with automation and reporting tools, then moved through forecasting, negotiation
+            platforms, security automation, and cloud infrastructure.
+          </p>
+          <p>
+            That path crossed very different rooms: Sidel and Flex in industrial and
+            manufacturing software, Globant supporting a global streaming-media platform, and
+            Insulet building cloud platforms in a regulated medical-technology environment.
+            Small teams taught me to own the whole path from problem to production. Larger
+            organizations taught me to design defaults that hold up under security review,
+            cost pressure, and many maintainers.
+          </p>
+          <p>
+            My work sits mostly in Python and AWS, with a preference for platform engineering,
+            security automation, and systems that are easy to operate. ContextStudio applies
+            the same lens to retrieval: original files stay available, indexing state is
+            inspectable, and agent access is read-only by construction.
+          </p>
+          <p>
+            You can reach me at <a href={`mailto:${profile.email}`}>{profile.email}</a> or on{' '}
+            <a href={profile.linkedin} rel="me">LinkedIn</a>.
+          </p>
+        </div>
+        <p class="about-more">
+          <a class="text-link" href="/experience/">Roles and selected outcomes</a>
+        </p>
+        <ul class="focus-list" aria-label="Current focus">
+          <li>Platform engineering</li>
+          <li>Security automation</li>
+          <li>Cost-aware systems</li>
+          <li>Self-hosted retrieval</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <p class="section-label"><span class="accent">02</span> / Projects</p>
+      <div class="section-body">
+        <h2 id="projects-title">One project, in public.</h2>
+        <article class="project" aria-labelledby="contextstudio-title">
+          <div class="project-top">
+            <span>01 — Flagship project</span>
+            <span class="live">Open source · MIT</span>
+          </div>
+          <h3 id="contextstudio-title">ContextStudio</h3>
+          <p class="project-summary">
+            A self-hosted RAG ingestion gateway, document vault, and scoped read-only MCP
+            server. MinIO keeps original files available for citation, SQLite tracks ingestion
+            state, and ChromaDB stores vectors in tenant-namespaced collections.
+          </p>
+          <dl class="project-facts">
+            <div>
+              <dt>Shape</dt>
+              <dd>Single-node, self-hosted service</dd>
+            </div>
+            <div>
+              <dt>Interface</dt>
+              <dd>Server-rendered web UI and three read-only MCP tools</dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>Public repository under the MIT license</dd>
+            </div>
+          </dl>
+          <ul class="stack" aria-label="Technology stack">
+            <li>Python 3.14</li>
+            <li>FastAPI</li>
+            <li>ChromaDB</li>
+            <li>MinIO / S3</li>
+            <li>SQLite</li>
+            <li>Jinja2 + HTMX</li>
+            <li>Docker Compose</li>
+          </ul>
+          <div class="project-links">
+            <a class="text-link" href="/writing/contextstudio/">Read the case study</a>
+            <a class="text-link" href="https://github.com/CarlosSCC/ContextStudio">View source on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="writing" aria-labelledby="writing-title">
+      <p class="section-label"><span class="accent">03</span> / Writing</p>
+      <div class="section-body">
+        <h2 id="writing-title">Notes from the build.</h2>
+        {
+          latest && (
+            <a class="post-card" href={`/writing/${latest.id}/`}>
+              <time datetime={latest.data.pubDate.toISOString()}>
+                {formatDate(latest.data.pubDate)}
+              </time>
+              <div>
+                <h3>{latest.data.title}</h3>
+                <p>{latest.data.description}</p>
+              </div>
+            </a>
+          )
+        }
+        <p class="all-writing">
+          <a class="text-link" href="/writing/">All writing</a>
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

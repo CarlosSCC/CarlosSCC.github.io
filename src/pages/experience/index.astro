@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { certification, education, roles, skillGroups } from '../../data/experience';
+
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+function formatMonth(value: string) {
+  const [year, month] = value.split('-');
+  return `${MONTHS[Number(month) - 1]} ${year}`;
+}
+---
+
+<BaseLayout
+  title="Experience"
+  description="Roles, selected outcomes, skills, education, and certification for Carlos S. Castañeda, senior software engineer."
+>
+  <div class="page">
+    <header class="page-header">
+      <p class="eyebrow">Experience</p>
+      <h1>Where I've built and what changed.</h1>
+      <p>
+        A concise record of roles, selected outcomes, and the tools behind them. All roles
+        were based in Zapopan, Jalisco.
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="roles-title">
+      <p class="section-label"><span class="accent">01</span> / Roles</p>
+      <div class="section-body">
+        <h2 id="roles-title">Seven roles, one throughline.</h2>
+        <ol class="timeline">
+          {
+            roles.map((role) => (
+              <li class="timeline-item">
+                <div class="timeline-dates">
+                  <time datetime={role.start}>{formatMonth(role.start)}</time>
+                  <span aria-hidden="true">–</span>
+                  <time datetime={role.end}>{formatMonth(role.end)}</time>
+                </div>
+                <div class="timeline-body">
+                  <h3>{role.title}</h3>
+                  <p class="timeline-company">{role.company}</p>
+                  <ul class="timeline-impacts">
+                    {role.impacts.map((impact) => (
+                      <li>{impact}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="skills-title">
+      <p class="section-label"><span class="accent">02</span> / Skills</p>
+      <div class="section-body">
+        <h2 id="skills-title">Tools and habits.</h2>
+        <dl class="skill-groups">
+          {
+            skillGroups.map((group) => (
+              <div class="skill-group">
+                <dt>{group.label}</dt>
+                <dd>
+                  <ul class="skill-list">
+                    {group.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="credentials-title">
+      <p class="section-label"><span class="accent">03</span> / Credentials</p>
+      <div class="section-body">
+        <h2 id="credentials-title">Education and certification.</h2>
+        <div class="credentials">
+          <article class="credential">
+            <p class="credential-type">Education</p>
+            <h3>{education.degree}</h3>
+            <p>{education.institution}</p>
+            <p class="credential-dates">
+              {formatMonth(education.start)} – {formatMonth(education.end)}
+            </p>
+          </article>
+          <article class="credential">
+            <p class="credential-type">Certification</p>
+            <h3>{certification.name}</h3>
+            <p class="credential-dates">
+              {formatMonth(certification.start)} – {formatMonth(certification.end)}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
