@@ -23,7 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@lhci/cli": "^0.18.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "css-select": "^7.0.0",
